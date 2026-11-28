@@ -24,7 +24,7 @@
     "@playwright/test": "^1.65.0",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/vitest-runner": "^10.1.1",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@vitest/coverage-v8": "^5.1.1",
     "fake-indexeddb": "^6.2.8",
     "http-server": "^14.1.1",
     "jsdom": "^31.0.0",

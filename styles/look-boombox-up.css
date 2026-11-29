@@ -1,0 +1,18 @@
+/* Boombox held upright (pages/looks/boombox.js): the bar (SIDE A, readout and knob over the dial), the keys, then
+   the cassette on its side beside the speaker and presets, then Radio / Tape and BAND (or the record-from switch)
+   across, as in the sideways Boombox, so a small phone fits them (mockup/upright/, round 2). */
+.look-boombox.upright {
+  --spk: 104px;
+}
+/* The cassette: as wide as its row leaves beside it, and no taller than the row. */
+.look-boombox.upright .up-body > * { --up-w: min(calc(100cqw - 20px - 12px - 104px), calc((100cqh - 20px) / 1.5737)); }
+.look-boombox.upright .bar { flex: none; flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 16px 10px; }
+.look-boombox.upright .bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.look-boombox.upright .bar .tuner { flex: none; width: 100%; }
+.look-boombox.upright .readout { flex: 1 1 auto; }
+.look-boombox.upright .transport { justify-content: center; }
+.look-boombox.upright .housing { align-self: center; }
+.look-boombox.upright .up-side { align-items: center; width: 104px; }
+.look-boombox.upright .mode-row { justify-content: center; }
+/* Round 2: "Auto stop, radio to tape" goes upright; FM·TAPE stays. */
+.look-boombox.upright .cap-small { display: none; }

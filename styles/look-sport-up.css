@@ -1,0 +1,8 @@
+/* Sport held upright (pages/looks/sport.js): keys, switches and readout on top, the cassette on its side beside the
+   EQ, the cyan tuning panel under it (mockup/upright/, round 2). */
+/* The cassette: as wide as its row leaves beside it, and no taller than the row. */
+.look-sport.upright .up-body > * { --up-w: min(calc(100cqw - 24px - 12px - 112px), calc((100cqh - 24px) / 1.5737)); }
+.look-sport.upright .transport { margin-right: 0; justify-content: center; }
+.look-sport.upright .up-row { display: flex; align-items: flex-end; }
+.look-sport.upright .up-side { width: 112px; }
+.look-sport.upright .eq-row { flex-direction: column; align-items: flex-start; gap: 10px; }

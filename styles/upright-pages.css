@@ -1,0 +1,34 @@
+/* The shelf, Settings and the mix screens held upright (HANDOFF "Upright looks", Starky 2026-11-29). No mockups for
+   these: the same look, reflowed for a narrow screen. Headers break into rows (the back link and the screen's one
+   button on top, the title under them), grids go two across, and the home bar at the bottom keeps clear. */
+@media (orientation: portrait) {
+  .shelf-top, .mix-top { flex-wrap: wrap; row-gap: 4px; }
+  /* Shelf: back link and New mix, then the title, then the filters. */
+  .shelf-top .new-mix { order: 1; }
+  .shelf-top .screen-title { order: 2; flex-basis: 100%; }
+  .shelf-top .switch { order: 3; flex-basis: 100%; }
+  .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
+
+  /* New mix: back link and Save mixtape, then the title and the running time. */
+  .mix-top::after { content: ''; order: 1; flex-basis: 100%; }
+  .mix-top .screen-title { order: 2; margin-right: 12px; }
+  .mix-top .mix-total { order: 3; }
+  .mix-top .mix-in-all { order: 4; }
+  .mix-tools { flex-wrap: wrap; }
+  .mix-hint { flex-basis: 100%; margin-left: 0; }
+  .mix-screen { padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+  /* Add a clip: the trim keys, then Cancel and Add to mix on their own row. */
+  .trim-row { flex-wrap: wrap; row-gap: 8px; }
+  .trim-row .grow { flex-basis: 100%; }
+  .trim-row .tool[href] { margin-left: auto; }
+
+  /* The tape menu: the cassette over its title and keys, so the title has the card's width. */
+  .tm-card { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  /* The FM2 finder too: its printed FM2 LOCAL key sits over the words, at its own size. */
+  .local-finder .lf-card { grid-template-columns: minmax(0, 1fr); }
+  .local-finder .lf-band { width: 96px; }
+
+  /* Settings: the look cards two across. */
+  .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .settings { padding-bottom: max(20px, env(safe-area-inset-bottom, 0px)); }
+}

@@ -6,7 +6,7 @@ import { openDeck, status, line, key, pickLook, toneMp3 } from './side-a-setup.m
 test.use({ serviceWorkers: 'block' });
 
 test.beforeEach(async ({}, info) => {
-  test.skip(info.project.name === 'iphone', 'the deck only shows sideways; iphone-landscape covers it');
+  test.skip(info.project.name === 'iphone', 'the deck is tested sideways on iphone-landscape, upright in layout.spec and "upright phone"');
 });
 
 // Radio Browser's answer near New York: three stations that name their frequency, one that doesn't.

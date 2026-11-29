@@ -1,0 +1,25 @@
+/* The deck held upright (HANDOFF "Upright looks", Starky 2026-11-29). Every look stacks its parts in a column, with
+   the cassette on its side (components/turned.js) as big as the screen allows: its row takes the height the other
+   rows leave, and each look's *-up.css sets --up-w, the cassette's width on its side, from that row (100cqw, 100cqh)
+   less what sits beside it. */
+.deck.upright {
+  --side: 20px;
+  --pad-t: max(24px, env(safe-area-inset-top, 0px));
+  --pad-b: max(20px, env(safe-area-inset-bottom, 0px));
+}
+/* Rows 11 px apart at least: a key that's on sits up to 3 px lower and still clears the next by 8. */
+.deck.upright .up {
+  position: relative; z-index: 1; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+  padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);
+}
+.deck.upright .up-body {
+  flex: 1 1 0; min-height: 0; container-type: size;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+/* The bay is drawn sideways at this height, then turned: its height is the cassette's width on its side. */
+.deck.upright .up-body > * { --bay-h: var(--up-w); }
+.deck.upright .up-side { display: flex; flex-direction: column; gap: 10px; }
+/* A box as wide as the bay is tall, 1.57 times as tall; the bay turned a quarter clockwise in its middle. */
+.deck.upright .turn { position: relative; flex: none; width: var(--up-w); height: calc(var(--up-w) * 1.5737); }
+.deck.upright .turn > .bay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); }

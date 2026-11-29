@@ -1,0 +1,12 @@
+/* Deck held upright (pages/looks/deck.js): the piano keys on top, readout, dial and wheel, then the switches and
+   meters beside the cassette on its side, presets under it (mockup/upright/, round 2). */
+/* The cassette: as wide as its row leaves beside it, and no taller than the row. */
+.look-deck.upright .up-body > * { --up-w: min(calc(100cqw - 84px - 12px - 16px), calc((100cqh - 16px) / 1.5737)); }
+.look-deck.upright .up-keys { display: flex; flex-direction: column; gap: 4px; }
+.look-deck.upright .side { align-self: stretch; }
+/* Upright the printed labels by the switches and meters go (round 2): the keys say what they are. */
+.look-deck.upright .side > .lab, .look-deck.upright .band-box > .lab, .look-deck.upright .rec-from > .lab,
+.look-deck.upright .meters > .lab { display: none; }
+.look-deck.upright .rec-from, .look-deck.upright .band-box { margin-top: 0; }
+.look-deck.upright .presets { gap: 8px; }
+.look-deck.upright .p { flex: 1 1 0; width: auto; }

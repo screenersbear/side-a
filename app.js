@@ -71,16 +71,25 @@ function dispatch(action) {
   if (action.type === 'saved' && screenFor(location.hash) === 'shelf') refreshShelf();
 }
 
-let deck = createDeckPage(dispatch, loadLook());
+// Held upright, the deck takes its upright layout (HANDOFF "Upright looks"); turned, the sideways one.
+const upright = window.matchMedia('(orientation: portrait)');
+let deck = createDeckPage(dispatch, loadLook(), upright.matches);
 
-// A new look builds a new deck screen; the deck's state (and whatever is playing) carries on as it was.
-function wearLook(id) {
-  saveLook(id);
-  const next = createDeckPage(dispatch, id);
+// A new look, or the phone turned, builds a new deck screen; the deck's state (and whatever is playing) carries on.
+function buildDeck(id) {
+  const next = createDeckPage(dispatch, id, upright.matches);
   next.update(deckView(state));
   next.node.hidden = deck.node.hidden;
   deck.node.replaceWith(next.node);
   deck = next;
+}
+upright.addEventListener('change', () => {
+  if (deck.upright !== upright.matches) buildDeck(deck.look);
+});
+
+function wearLook(id) {
+  saveLook(id);
+  buildDeck(id);
   settings.show(deck.look);
   if (themeColor) themeColor.setAttribute('content', lookFor(deck.look).body);
 }

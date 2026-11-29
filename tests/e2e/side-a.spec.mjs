@@ -9,7 +9,7 @@ test.use({ serviceWorkers: 'block' });
 
 test.beforeEach(async ({}, info) => {
   const upright = info.titlePath.includes('upright phone');
-  test.skip(info.project.name === 'iphone' && !upright, 'the deck only shows sideways; iphone-landscape covers it');
+  test.skip(info.project.name === 'iphone' && !upright, 'the deck is tested sideways on iphone-landscape, upright in layout.spec and "upright phone"');
 });
 
 test('the radio plays a preset and changes station', async ({ page }) => {
@@ -256,9 +256,22 @@ test.describe('upright phone', () => {
   test.beforeEach(async ({}, info) => {
     test.skip(info.project.name !== 'iphone' && info.project.name !== 'desktop-chrome', 'checked once per engine');
   });
-  test('asks to turn it sideways and hides the deck', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.getByRole('heading', { name: /Turn it\s*sideways\./ })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Record', exact: true })).toBeHidden();
+  // HANDOFF "Upright looks" (Starky, 2026-11-29): no "Turn it sideways" any more; the deck stands up too.
+  test('shows the deck upright, and turning the phone keeps the radio playing', async ({ page }) => {
+    await openDeck(page);
+    await expect(page.locator('.deck.upright')).toBeVisible();
+    await key(page, 'Play').click();
+    await expect(key(page, 'Play')).toHaveAttribute('aria-pressed', 'true');
+    // Once it has tuned in, the status names the station.
+    const playing = 'WBGO Jazz, Newark NJ';
+    await expect(status(page)).toHaveText(playing);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(page.locator('.deck:not(.upright)')).toBeVisible();
+    await expect(page.locator('.deck.upright')).toHaveCount(0);
+    await expect(key(page, 'Play')).toHaveAttribute('aria-pressed', 'true');
+    await expect(status(page)).toHaveText(playing);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('.deck.upright')).toBeVisible();
+    await expect(key(page, 'Play')).toHaveAttribute('aria-pressed', 'true');
   });
 });

@@ -7,7 +7,7 @@ import { openDeck, status, line, key, pickLook, movingPart } from './side-a-setu
 test.use({ serviceWorkers: 'block' });
 
 test.beforeEach(async ({}, info) => {
-  test.skip(info.project.name === 'iphone', 'the deck only shows sideways; iphone-landscape covers it');
+  test.skip(info.project.name === 'iphone', 'the deck is tested sideways on iphone-landscape, upright in layout.spec and "upright phone"');
 });
 
 // KEXP names its songs: this one, through a stand-in for its feed.

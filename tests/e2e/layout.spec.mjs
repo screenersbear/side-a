@@ -1,7 +1,6 @@
 // Nothing on the deck overlaps (HANDOFF "Layout fixes after the bands pass", Starky 2026-11-14): on an iPhone SE,
-// a 14 and a Pro Max held sideways, in all four looks, in RADIO and TAPE, every key, switch and link keeps at least
-// 8 px from the next and stays on the screen. A key that's on counts where it's drawn, pressed in. Upright, the
-// "Turn it sideways" phone stays clear of the stripes and inside the margins, all the way round its turn.
+// a 14 and a Pro Max, held sideways and upright, in all four looks, in RADIO and TAPE, every key, switch and link
+// keeps at least 8 px from the next and stays on the screen. A key that's on counts where it's drawn, pressed in.
 import { test, expect } from '@playwright/test';
 import { openDeck, pickLook } from './side-a-setup.mjs';
 
@@ -37,7 +36,7 @@ function crowding(minGap) {
 }
 
 for (const look of ['Pocket', 'Deck', 'Sport', 'Boombox']) {
-  test(`${look}: keys stay 8 px apart and on the screen, on small and big phones`, async ({ page }) => {
+  test(`${look} sideways: keys stay 8 px apart and on the screen, on small and big phones`, async ({ page }) => {
     await openDeck(page);
     if (look !== 'Pocket') await pickLook(page, look);
     for (const [width, height] of SIDEWAYS) {
@@ -54,41 +53,40 @@ for (const look of ['Pocket', 'Deck', 'Sport', 'Boombox']) {
   });
 }
 
-// The upright screen: the circle the phone fills as it turns, the margins, the stripes and the words under it.
-function rotateRoom() {
-  const screen = document.querySelector('.rotate');
-  const svg = document.querySelector('.rotate-phone svg');
-  const box = document.querySelector('.rotate-phone').getBoundingClientRect();
-  const x = box.left + box.width / 2;
-  const y = box.top + box.height / 2;
-  const r = Math.hypot(svg.clientWidth, svg.clientHeight) / 2;
-  const pad = getComputedStyle(screen);
-  let touched = 0;
-  for (let i = 0; i < 48; i++) {
-    const a = (i / 48) * 2 * Math.PI;
-    const hit = document.elementsFromPoint(x + r * Math.cos(a), y + r * Math.sin(a));
-    if (hit.some((e) => e.matches('.rotate-stripes i'))) touched++;
-  }
+// Upright (HANDOFF "Upright looks", Starky 2026-11-29): the same checks on the upright deck, and the cassette stands
+// on its side: true 1.57:1, turned a quarter clockwise (the label reads top to bottom), on the screen.
+function cassette() {
+  const turn = document.querySelector('.deck:not([hidden]) .turn');
+  if (!turn) return null;
+  const b = turn.getBoundingClientRect();
+  const m = new DOMMatrix(getComputedStyle(turn.querySelector('.bay')).transform);
   return {
-    touched,
-    left: x - r - parseFloat(pad.paddingLeft),
-    right: innerWidth - parseFloat(pad.paddingRight) - (x + r),
-    above: y - r,
-    words: document.querySelector('.rotate-words h2').getBoundingClientRect().top - (y + r),
+    ratio: b.height / b.width,
+    clockwise: Math.round(m.b) === 1 && Math.round(m.c) === -1,
+    onScreen: b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight,
   };
 }
 
-test('upright: the turning phone never meets the stripes and stays inside the margins', async ({ page }) => {
-  await openDeck(page);
-  for (const [width, height] of UPRIGHT) {
-    await page.setViewportSize({ width, height });
-    await expect(page.getByRole('heading', { name: 'Turn it sideways.' })).toBeVisible();
-    const room = await page.evaluate(rotateRoom);
-    const at = `${width}x${height}`;
-    expect(room.touched, `${at}: points where the stripes cross the phone`).toBe(0);
-    expect(room.left, `${at}: room inside the left margin`).toBeGreaterThanOrEqual(0);
-    expect(room.right, `${at}: room inside the right margin`).toBeGreaterThanOrEqual(0);
-    expect(room.above, `${at}: room above`).toBeGreaterThan(0);
-    expect(room.words, `${at}: room above "Turn it sideways."`).toBeGreaterThanOrEqual(0);
-  }
-});
+for (const look of ['Pocket', 'Deck', 'Sport', 'Boombox']) {
+  test(`${look} upright: the cassette on its side, keys 8 px apart and on the screen`, async ({ page }) => {
+    await openDeck(page);
+    if (look !== 'Pocket') await pickLook(page, look);
+    for (const [width, height] of UPRIGHT) {
+      await page.setViewportSize({ width, height });
+      await expect(page.locator('.deck.upright')).toBeVisible();
+      for (const mode of ['RADIO', 'TAPE']) {
+        await page.getByRole('button', { name: mode, exact: true }).click();
+        await expect(page.getByRole('button', { name: mode, exact: true })).toHaveAttribute('aria-pressed', 'true');
+        await page.waitForTimeout(150); // the key finishes pressing in
+        const at = `${look} ${width}x${height} ${mode}`;
+        const { count, problems } = await page.evaluate(crowding, MIN_GAP);
+        expect(count, `${at}: the controls were found`).toBeGreaterThan(12);
+        expect(problems, at).toEqual([]);
+        const tape = await page.evaluate(cassette);
+        expect(tape.ratio, `${at}: the cassette is 1.57:1`).toBeCloseTo(1.5737, 2);
+        expect(tape.clockwise, `${at}: the label reads top to bottom`).toBe(true);
+        expect(tape.onScreen, `${at}: the cassette is on the screen`).toBe(true);
+      }
+    }
+  });
+}

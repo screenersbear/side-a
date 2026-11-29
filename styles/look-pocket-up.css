@@ -1,0 +1,12 @@
+/* Pocket held upright (pages/looks/pocket.js): keys, wordmark, readout and dial over the cassette on its side, the
+   BAND key and presets down its left, the wheel down its right (mockup/upright/, round 2). */
+/* The cassette: as wide as its row leaves beside it, and no taller than the row. */
+.look-pocket.upright .up-body > * { --up-w: min(calc(100cqw - 52px - 34px - 24px), calc(100cqh / 1.5737)); }
+.look-pocket.upright .stripe { top: var(--pad-t); }
+.look-pocket.upright .stripe-off { top: calc(var(--pad-t) + 2px); }
+.look-pocket.upright .up { padding-top: calc(var(--pad-t) + 20px); }
+.look-pocket.upright .transport { justify-content: center; }
+.look-pocket.upright .up-side { width: 52px; }
+.look-pocket.upright .up-side .presets { flex-direction: column; gap: 10px; }
+.look-pocket.upright .up-side .p, .look-pocket.upright .up-side .bk { width: 52px; }
+.look-pocket.upright .tw-v { height: calc(var(--up-w) * 1.5737 * 0.79); }

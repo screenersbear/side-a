@@ -8,7 +8,7 @@ test.use({ serviceWorkers: 'block' });
 
 test.beforeEach(async ({}, info) => {
   const upright = info.titlePath.includes('upright phone');
-  test.skip(info.project.name === 'iphone' && !upright, 'the deck only shows sideways; iphone-landscape covers it');
+  test.skip(info.project.name === 'iphone' && !upright, 'the deck is tested sideways on iphone-landscape, upright in layout.spec and "upright phone"');
 });
 
 // In the page: a stand-in share sheet that notes each file it's given (name, type, size, first bytes).

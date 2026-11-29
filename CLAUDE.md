@@ -1,6 +1,6 @@
 # SIDE A: notes for Claude
 
-A cassette Walkman for the phone, as a web app (landscape only). Plays internet radio, records voice notes and tapes
+A cassette Walkman for the phone, as a web app, held sideways or upright. Plays internet radio, records voice notes and tapes
 the radio, keeps recordings on a tape shelf. Built 2026-11-14 from `../SIDE A mockup handoff/` (read its HANDOFF.md and
 DESIGN.md before any visual change; also `../Claude Brain/taste.md`). Looks: Pocket (the default), Deck, Sport and Boombox,
 picked in Settings and remembered on the device (Starky, 2026-11-14).
@@ -88,8 +88,16 @@ picked in Settings and remembered on the device (Starky, 2026-11-14).
   and stays on screen. Shrink the wordmark or the frequency before squeezing keys. Pocket's wordmark row holds
   RADIO / TAPE; Shelf sits beside Settings at the bottom. Short screens: Pocket's frequency shrinks
   (`100dvh - 324px`), Sport's spare height goes above its links, Boombox's speaker steps aside and the presets go
-  four across. The "Turn it sideways" phone sits in a square below the stripes (`styles/rotate.css` has the sum):
-  it clears them by 7 px and stays inside the margins all the way round its turn.
+  four across.
+  Upright (HANDOFF "Upright looks", Starky 2026-11-29; replaced the "Turn it sideways" screen): each look file in
+  `pages/looks/` has a second arrangement, `createXLook(parts, upright)`, picked by `(orientation: portrait)`; turning
+  the phone rebuilds the deck like a look change (app.js `buildDeck`), so the sound carries on. The cassette stands on
+  its side (`components/turned.js`: the sideways bay turned a quarter clockwise, label reading top to bottom) in
+  `.up-body`, a size container that takes the height the other rows leave; each `styles/look-*-up.css` sets `--up-w`
+  from `100cqw` / `100cqh` less what sits beside it, so it's as big as the screen allows. Shared rules:
+  `styles/upright.css` (rows 11 px apart); the shelf, Settings, mix screens and dialogs reflow in
+  `styles/upright-pages.css` (no mockups for them). Upright cuts (round 2): Deck's MODE / BAND / LEVEL / REC FROM
+  labels, Boombox's "Auto stop, radio to tape". Boombox upright puts Radio / Tape / BAND in a row under the cassette.
   Bands (HANDOFF "Bands"): the BAND key (big FM1/FM2, small WORLD/LOCAL, the mockup's aria labels) is first in
   Pocket's preset row, under Mode in Deck (radio only), beside the big frequency in Sport, in Boombox's Radio/Tape
   row (radio only). The first FM2 press opens `components/local-finder.js` (location or ZIP; Not now stays on FM1);
@@ -137,7 +145,9 @@ picked in Settings and remembered on the device (Starky, 2026-11-14).
   links `/shelf$/i` and 'Settings', the wheel `slider` /^Tuning (wheel|knob)$/, the band `/^Band FM[12]/`.
   `iphone-landscape` (WebKit, 750 x 340, Safari with its bars) is the tight size: check new parts fit there too.
 - `layout.spec.mjs`: at 667x375, 844x390 and 932x430, all four looks, RADIO and TAPE, no two controls closer than
-  8 px and none off the screen; upright at 375x667, 390x844 and 430x932, the turning phone never meets the stripes.
+  8 px and none off the screen; upright at 375x667, 390x844 and 430x932 the same, and the cassette stands on its side
+  at 1.57:1, turned clockwise. side-a.spec "upright phone": turning the phone keeps the radio playing. The `iphone`
+  project (390 x 664, upright) now sees the upright deck: click-everything and smoke run on it.
   At 750 x 340 Pocket's rows are 8.8 px apart, 5.8 under a key that's pressed in (not in the test).
 - The service worker only registers on https and on 127.0.0.1 (the test server), so a preview on localhost shows edits.
 

@@ -15,6 +15,11 @@ const SIDEWAYS = [[667, 375], [844, 390], [932, 430]];
 const UPRIGHT = [[375, 667], [390, 844], [430, 932]];
 const MIN_GAP = 8;
 
+// Every key has stopped moving (pressed in, or back out). A fixed 150 ms wait was too short on GitHub's slower
+// Linux WebKit: TAPE was still on its way out, 6 px from BAND (run 46289539204, 2026-11-29).
+const keysAtRest = (page) => page.waitForFunction(() => document.getAnimations()
+  .every((a) => a.playState !== 'running' || !a.effect?.target?.closest?.('button, a, input, select, [role=slider]')));
+
 // Every control on the deck showing: its name and where it's drawn. Then what's wrong: any that leave the screen,
 // and any two closer than 8 px (side by side or one above the other, whichever way they're apart).
 function crowding(minGap) {
@@ -44,7 +49,7 @@ for (const look of ['Pocket', 'Deck', 'Sport', 'Boombox']) {
       for (const mode of ['RADIO', 'TAPE']) {
         await page.getByRole('button', { name: mode, exact: true }).click();
         await expect(page.getByRole('button', { name: mode, exact: true })).toHaveAttribute('aria-pressed', 'true');
-        await page.waitForTimeout(150); // the key finishes pressing in
+        await keysAtRest(page);
         const { count, problems } = await page.evaluate(crowding, MIN_GAP);
         expect(count, `${look} ${width}x${height} ${mode}: the controls were found`).toBeGreaterThan(12);
         expect(problems, `${look} ${width}x${height} ${mode}`).toEqual([]);
@@ -77,7 +82,7 @@ for (const look of ['Pocket', 'Deck', 'Sport', 'Boombox']) {
       for (const mode of ['RADIO', 'TAPE']) {
         await page.getByRole('button', { name: mode, exact: true }).click();
         await expect(page.getByRole('button', { name: mode, exact: true })).toHaveAttribute('aria-pressed', 'true');
-        await page.waitForTimeout(150); // the key finishes pressing in
+        await keysAtRest(page);
         const at = `${look} ${width}x${height} ${mode}`;
         const { count, problems } = await page.evaluate(crowding, MIN_GAP);
         expect(count, `${at}: the controls were found`).toBeGreaterThan(12);

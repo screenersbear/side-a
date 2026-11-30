@@ -148,6 +148,8 @@ picked in Settings and remembered on the device (Starky, 2026-11-14).
   8 px and none off the screen; upright at 375x667, 390x844 and 430x932 the same, and the cassette stands on its side
   at 1.57:1, turned clockwise. side-a.spec "upright phone": turning the phone keeps the radio playing. The `iphone`
   project (390 x 664, upright) now sees the upright deck: click-everything and smoke run on it.
+  Measure only once the keys are at rest (`keysAtRest`: no transition running on a control), never after a fixed wait:
+  GitHub's Linux WebKit is slow enough that 150 ms caught TAPE still popping out, 6 px from BAND (11-29).
   At 750 x 340 Pocket's rows are 8.8 px apart, 5.8 under a key that's pressed in (not in the test).
 - The service worker only registers on https and on 127.0.0.1 (the test server), so a preview on localhost shows edits.
 

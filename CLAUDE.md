@@ -168,3 +168,14 @@ themselves and every number in safety.config.json stay as they are.
 8. Any new button, link or control must survive tests/e2e/click-everything. Only add `data-test-skip` to a control that would destroy real data or call a paid/external service, and leave an HTML comment saying why.
 9. Save tokens: run tests through the npm scripts (they print short summaries). Read only the failing test's output, e.g. `npm run test:quick 2>&1 | tail -60`. Do not open the HTML reports or paste full logs.
 10. When fixing a bug, first write a test that fails because of the bug, then fix it.
+
+## Notes for Mother (2026-11-30)
+
+SIDE A writes his choices down for shakusky's mother (her `docs/lesson-format.md`; spec in `shakusky-skills/side-a/README.md`).
+Settings > Notes for Mother (`#/mother`, `pages/mother.js`): a main switch, one a kind (Recordings, Mixes, Looks; all on at
+first), the newest notes, and Save for Mother, which hands the waiting lines over as `side-a-<time>.brain.json` (share sheet
+or download) for her inbox folder on the Mac. Rules in `logic/mother-notes.js`, kept under `side-a.mother` by
+`data/mother.js`; `app.js` calls `note(...)` when a tape is saved, a mixtape is made or a look is picked. Never the sound
+or a voice note's words. A kind switched off writes nothing; with storage blocked SIDE A works the same. The spec's
+"notes" kind has no match yet (tapes have no notes).
+

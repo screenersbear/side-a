@@ -25,6 +25,9 @@ import { createDeckPage } from './pages/deck.js';
 import { createShelfPage } from './pages/shelf.js';
 import { createSettingsPage } from './pages/settings.js';
 import { createMixing } from './pages/mixing.js';
+import { createMotherPage } from './pages/mother.js';
+import { note } from './data/mother.js';
+import { recordingLine, mixLine, lookLine } from './logic/mother-notes.js';
 import { createTapeMenu } from './components/tape-menu.js';
 import { createLocalFinder } from './components/local-finder.js';
 
@@ -69,6 +72,8 @@ function dispatch(action) {
   // The screen stays on while recording: when the phone locks, a web app stops recording.
   awake.want('recording', next.recording);
   if (action.type === 'saved' && screenFor(location.hash) === 'shelf') refreshShelf();
+  // A tape recorded: one line for Mother (data/mother.js; nothing when its kind is off).
+  if (action.type === 'saved') note(recordingLine(action.tape));
 }
 
 // Held upright, the deck takes its upright layout (HANDOFF "Upright looks"); turned, the sideways one.
@@ -90,6 +95,7 @@ upright.addEventListener('change', () => {
 function wearLook(id) {
   saveLook(id);
   buildDeck(id);
+  note(lookLine(lookFor(id).name));
   settings.show(deck.look);
   if (themeColor) themeColor.setAttribute('content', lookFor(deck.look).body);
 }
@@ -133,6 +139,7 @@ const shelf = createShelfPage({
   },
   onNewMix: () => mixing.fresh(),
 });
+const mother = createMotherPage();
 const settings = createSettingsPage({ onPick: wearLook, onClicks: setClicks, onLocal: () => finder.open() });
 // Local stations found: kept on the phone, and FM2 opens on them, on the deck.
 const finder = createLocalFinder({
@@ -156,7 +163,8 @@ document.addEventListener('click', (e) => {
 }, true);
 const mixing = createMixing({
   // The new mixtape is on the shelf, with its menu open to share it.
-  onSaved: (tape, warning) => {
+  onSaved: (tape, warning, mix) => {
+    note(mixLine(tape, mix));
     location.hash = hashFor('shelf');
     menu.open(tape, { saved: true, warning });
   },
@@ -184,7 +192,7 @@ function refreshShelf() {
   listTapes().then(shelf.show, () => shelf.show([]));
 }
 
-const TITLES = { deck: 'SIDE A', shelf: 'Tape shelf · SIDE A', settings: 'Settings · SIDE A', mix: 'New mix · SIDE A', clip: 'Add a clip · SIDE A' };
+const TITLES = { deck: 'SIDE A', shelf: 'Tape shelf · SIDE A', settings: 'Settings · SIDE A', mix: 'New mix · SIDE A', clip: 'Add a clip · SIDE A', mother: 'Notes for Mother · SIDE A' };
 
 function showScreen() {
   const screen = screenFor(location.hash);
@@ -193,6 +201,8 @@ function showScreen() {
   settings.node.hidden = screen !== 'settings';
   mixing.mixNode.hidden = screen !== 'mix';
   mixing.clipNode.hidden = screen !== 'clip';
+  mother.node.hidden = screen !== 'mother';
+  if (screen === 'mother') mother.show();
   document.title = TITLES[screen];
   if (screen === 'shelf') refreshShelf();
   else menu.close();
@@ -201,7 +211,7 @@ function showScreen() {
   if (screen === 'clip') mixing.showClip();
 }
 
-root.replaceChildren(deck.node, shelf.node, settings.node, ...mixing.nodes, menu.node, finder.node);
+root.replaceChildren(deck.node, shelf.node, settings.node, mother.node, ...mixing.nodes, menu.node, finder.node);
 deck.update(deckView(state));
 showLock(state);
 settings.show(deck.look);

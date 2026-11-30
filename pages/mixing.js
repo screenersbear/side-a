@@ -16,7 +16,7 @@ import { createClipPage } from './clip.js';
 
 const noPart = () => ({ tape: null, trim: startTrim(0), levels: null, reading: false, failed: false });
 
-// onSaved(tape, warning): the mixtape is on the shelf (warning: '' or what the tape check found, audio/sound-check.js). quiet(): stop the deck, so the mix can be heard alone.
+// onSaved(tape, warning, mix): the mixtape is on the shelf, mix as it was built (warning: '' or what the tape check found, audio/sound-check.js). quiet(): stop the deck, so the mix can be heard alone.
 export function createMixing({ onSaved, quiet }) {
   let mix = emptyMix();
   let tapes = [];
@@ -64,10 +64,11 @@ export function createMixing({ onSaved, quiet }) {
       const now = Date.now();
       const tape = await saveTape({ kind: 'mix', title: tapeTitle('mix', null, now), duration: tapeSeconds(seconds), created: now, mime: 'audio/wav', blob });
       const warning = await checkTape(tape, { bytes: blob.size, peak, notes: { clips: mix.clips.length } });
+      const made = mix;
       mix = emptyMix();
       saving = false;
       drawMix();
-      onSaved(tape, warning);
+      onSaved(tape, warning, made);
     } catch {
       saving = false;
       note = "Couldn't make the mixtape. Try again.";

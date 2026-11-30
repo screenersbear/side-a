@@ -9,6 +9,10 @@
   .shelf-top .switch { order: 3; flex-basis: 100%; }
   .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
 
+  /* Notes for Mother: the back link, then its long title under it, a size down so it fits. */
+  .mother .settings-top { flex-wrap: wrap; row-gap: 4px; }
+  .mother .screen-title { flex-basis: 100%; font-size: 22px; }
+
   /* New mix: back link and Save mixtape, then the title and the running time. */
   .mix-top::after { content: ''; order: 1; flex-basis: 100%; }
   .mix-top .screen-title { order: 2; margin-right: 12px; }

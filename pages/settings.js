@@ -1,7 +1,7 @@
 // Settings: pick the look the deck wears. One card per look (a small cassette on the look's body colour);
 // the one in use is ringed in mango. Picking one changes the deck at once; Deck goes back to it.
 // Key clicks: On / Off (HANDOFF "Depth pass"; on by default). Local stations: where FM2 LOCAL finds its stations,
-// and a key to change it (HANDOFF "Bands").
+// and a key to change it (HANDOFF "Bands"). Notes for Mother: a key to its own screen (pages/mother.js).
 import { el, setPressed } from '../components/el.js';
 import { icon } from '../components/icons.js';
 import { createCassette } from '../components/cassette.js';
@@ -70,6 +70,12 @@ export function createSettingsPage({ onPick, onClicks, onLocal }) {
           { class: 'clicks-row' },
           el('div', {}, el('h2', { class: 'control settings-label' }, 'Local stations'), whereNote),
           el('div', { class: 'choices' }, whereKey),
+        ),
+        el(
+          'div',
+          { class: 'clicks-row' },
+          el('div', {}, el('h2', { class: 'control settings-label' }, 'Notes for Mother'), el('p', { class: 'settings-note' }, 'What SIDE A writes down for her, and your switches.')),
+          el('div', { class: 'choices' }, el('a', { class: 'choice control mother-key', href: '#/mother' }, 'Open')),
         ),
       ),
     ),

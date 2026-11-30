@@ -24,6 +24,12 @@ describe('screenFor', () => {
     expect(hashFor('mix')).toBe('#/mix');
     expect(hashFor('clip')).toBe('#/clip');
   });
+  it('opens Notes for Mother for #/mother', () => {
+    expect(screenFor('#/mother')).toBe('mother');
+    expect(screenFor('#mother')).toBe('mother');
+    expect(hashFor('mother')).toBe('#/mother');
+    expect(screenFor('#/mothers')).toBe('deck');
+  });
   it('opens the deck for anything unknown', () => {
     expect(screenFor('#/setting')).toBe('deck');
     expect(screenFor('#/shelves')).toBe('deck');

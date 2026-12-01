@@ -4,3 +4,6 @@ reports/
 .stryker-tmp/
 .lighthouseci/
 test-results/
+
+# Mockups live in Google Drive, not in git
+mockups/

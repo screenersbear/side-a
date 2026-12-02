@@ -1,0 +1,56 @@
+{
+  "hub": 1,
+  "id": "side-a",
+  "name": "SIDE A",
+  "code": "SA",
+  "color": "#C4C23A",
+  "kind": "web",
+  "blurb": "A cassette Walkman for the phone.",
+  "app": null,
+  "web": "https://screenersbear.github.io/side-a/",
+  "install": null,
+  "version": {
+    "from": "sw",
+    "file": "sw.js"
+  },
+  "parent": null,
+  "mother": [
+    {
+      "folder": "side-a",
+      "name": "Tapes recorded, mixtapes made, looks picked"
+    }
+  ],
+  "motherSettings": {
+    "open": "https://screenersbear.github.io/side-a/#/mother",
+    "where": "Settings > Notes for Mother"
+  },
+  "makes": [
+    "mixes",
+    "music"
+  ],
+  "uses": [
+    "music"
+  ],
+  "handoffs": [],
+  "scripts": [],
+  "runs": [
+    "phone"
+  ],
+  "phone": {
+    "how": "Open screenersbear.github.io/side-a on the phone and add it to the Home Screen.",
+    "moves": [
+      {
+        "what": "Notes for Mother",
+        "way": "phone>mac",
+        "how": "You save them as one file into Mother’s inbox on the Mac",
+        "last": {
+          "inbox": "side-a-"
+        },
+        "settings": {
+          "open": "https://screenersbear.github.io/side-a/#/mother",
+          "where": "Settings > Notes for Mother"
+        }
+      }
+    ]
+  }
+}
